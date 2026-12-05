@@ -1,0 +1,68 @@
+/* Typography for rendered Markdown (blog posts and tutorials). */
+
+.markdown {
+  @apply text-lg leading-relaxed;
+}
+
+.markdown p,
+.markdown ul {
+  @apply my-5;
+}
+
+.markdown ol,
+.markdown blockquote {
+  @apply my-6;
+}
+
+.markdown h1 {
+  @apply mb-4 mt-12 text-4xl leading-snug;
+}
+
+.markdown h2 {
+  @apply mb-4 mt-12 text-3xl leading-snug;
+}
+
+.markdown h3 {
+  @apply mb-4 mt-8 text-2xl leading-snug;
+}
+
+.markdown a {
+  color: blue;
+}
+
+.markdown ul li {
+  margin-left: 5%;
+  list-style-type: disc;
+}
+
+.markdown ul li ul {
+  @apply my-0;
+}
+
+.markdown ol li {
+  margin-left: 5%;
+  list-style-type: upper-roman;
+}
+
+.markdown blockquote {
+  background: #f9f9f9;
+  border-left: 10px solid #ccc;
+  padding: 1px 25px;
+}
+
+.markdown p img {
+  display: block;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.markdown mjx-container svg {
+  display: inline;
+}
+
+/* Let wide display equations scroll sideways instead of overflowing the page. */
+.markdown mjx-container[display="true"] {
+  overflow-x: auto;
+  overflow-y: hidden;
+  max-width: 100%;
+}

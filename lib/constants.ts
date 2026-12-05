@@ -1,5 +1,9 @@
-export const EXAMPLE_PATH = "blog-starter";
-export const CMS_NAME = "Markdown";
-export const HOME_OG_IMAGE_URL =
-  "https://og-image.vercel.app/Next.js%20Blog%20Starter%20Example.png?theme=light&md=1&fontSize=100px&images=https%3A%2F%2Fassets.vercel.com%2Fimage%2Fupload%2Ffront%2Fassets%2Fdesign%2Fnextjs-black-logo.svg";
-export const BLOG_NAME = "A Random Walk With Drift"
+export const SITE_URL = "https://uniqueuptopermutation.github.io";
+export const SITE_TITLE = "Philip Etter";
+export const SITE_DESCRIPTION =
+  "Philip Etter's Professional Website: Data Science, AI, and Physics";
+export const PROFILE_IMAGE = "/assets/blog/authors/me_hires.jpg";
+export const GITHUB_URL = "https://github.com/uniqueuptopermutation";
+
+export const BLOG_NAME = "A Random Walk With Drift";
+export const TUTORIALS_NAME = "Random Math Tutorials with Drift";

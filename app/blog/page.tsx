@@ -1,30 +1,28 @@
-import Container from "@/app/_components/container";
-import { HeroPost } from "@/app/_components/hero-post";
-import { Intro } from "@/app/_components/intro";
-import { MoreStories } from "@/app/_components/more-stories";
-import { getAllPosts } from "@/lib/api";
+import type { Metadata } from "next";
+import { BlogIntro } from "@/app/_components/blog-header";
+import { Container } from "@/app/_components/container";
+import { HeroPost, MoreStories } from "@/app/_components/post-preview";
+import { SiteNav } from "@/app/_components/site-nav";
+import { BLOG_NAME } from "@/lib/constants";
+import { getAllPosts } from "@/lib/posts";
 
-export default function Index() {
-  const allPosts = getAllPosts();
+export const metadata: Metadata = {
+  title: BLOG_NAME,
+};
 
-  const heroPost = allPosts[0];
-
-  const morePosts = allPosts.slice(1);
+export default function BlogIndex() {
+  const [latest, ...older] = getAllPosts();
 
   return (
-    <main>
-      <Container>
-        <Intro />
-        <HeroPost
-          title={heroPost.title}
-          coverImage={heroPost.coverImage}
-          date={heroPost.date}
-          author={heroPost.author}
-          slug={heroPost.slug}
-          excerpt={heroPost.excerpt}
-        />
-        {morePosts.length > 0 && <MoreStories posts={morePosts} />}
-      </Container>
-    </main>
+    <>
+      <SiteNav />
+      <main>
+        <Container>
+          <BlogIntro />
+          {latest && <HeroPost post={latest} />}
+          {older.length > 0 && <MoreStories posts={older} />}
+        </Container>
+      </main>
+    </>
   );
 }

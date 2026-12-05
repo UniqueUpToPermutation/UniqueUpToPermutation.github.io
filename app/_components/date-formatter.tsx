@@ -1,14 +1,9 @@
-import { parseISO, format } from "date-fns";
+import { format, parseISO } from "date-fns";
 
-import markdownStyles from "./markdown-styles.module.css";
-
-type Props = {
-  dateString: string;
-};
-
-const DateFormatter = ({ dateString }: Props) => {
-  const date = parseISO(dateString);
-  return <time className={markdownStyles.time} dateTime={dateString}>{format(date, "LLLL	d, yyyy")}</time>;
-};
-
-export default DateFormatter;
+export function DateFormatter({ dateString }: { dateString: string }) {
+  return (
+    <time className="text-[larger] font-bold" dateTime={dateString}>
+      {format(parseISO(dateString), "LLLL d, yyyy")}
+    </time>
+  );
+}

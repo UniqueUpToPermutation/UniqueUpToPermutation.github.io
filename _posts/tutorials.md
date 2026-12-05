@@ -10,7 +10,7 @@ ogImage:
   url: "/assets/blog/tutorials/sde2.jpg"
 ---
 
-I've finally gotten around to building my [mathematics tutorial site $$\rightarrow$$](https://permutedtutorials.vercel.app/). On this site, I will be hosting a number of mathematics tutorials on topics that interest me. This includes, but is not limited to
+I've finally gotten around to building my [mathematics tutorial site $$\rightarrow$$](/tutorials). On this site, I will be hosting a number of mathematics tutorials on topics that interest me. This includes, but is not limited to
 
 * Linear Algebra
 * Stochastic Processes

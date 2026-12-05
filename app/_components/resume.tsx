@@ -1,257 +1,93 @@
-import Container from "@/app/_components/container";
-
-import styles from "./resume-styles.module.css";
 import Image from "next/image";
 import Link from "next/link";
+import { Container } from "./container";
+import { Arrow } from "./arrow";
+import {
+  programmingLanguages,
+  resumeSections,
+  type ResumeEntry,
+  type ResumeSection,
+} from "@/lib/resume";
 
-type ItemProps = {
-  children?: React.ReactNode,
-  image?: React.ReactNode
-}
+export const RESUME_ID = "resume";
 
-type NoProps = {
-  children?: React.ReactNode
-}
-
-type LinkProps = {
-  href: string
-  children?: React.ReactNode
-}
-
-function MovingArrow() {
+function Section({ title, children }: { title: string; children: React.ReactNode }) {
   return (
-    <span className="inline-block transition-transform group-hover:translate-x-1 motion-reduce:transform-none">
-      -&gt;
-    </span>
-  )
-}
-
-function ResumeItemBottom(props: NoProps) {
-  return (
-    <div className={styles.itembottom}>
-      {props.children}
-    </div>
-  )
-}
-
-function ResumeBrick(props: NoProps) {
-  return (
-    <div className={[styles.button, styles.brick].join(" ")}>
-      {props.children}
-    </div>
-  )
-}
-
-function ResumeLink(props: LinkProps) {
-  return (
-    <Link 
-      href={props.href}
-      className={[styles.button, styles.link].join(" ")}
-    >
-      {props.children} <MovingArrow />
-    </Link>
+    <section className="flex flex-col pt-20">
+      <h2 className="mb-10 pb-[15px] text-center text-4xl font-bold leading-tight tracking-tighter lg:mb-0 lg:text-left lg:text-[2.5rem]">
+        {title}
+      </h2>
+      <div className="flex flex-col gap-5">{children}</div>
+    </section>
   );
 }
 
-function ResumeItemTitle(props: NoProps) {
+function Entry({ title, subtitle, info, logo, links }: ResumeEntry) {
+  const subtitleLines = Array.isArray(subtitle) ? subtitle : [subtitle];
   return (
-    <div className="text-2xl font-bold">
-      {props.children}
-    </div>
-  )
-}
-
-function ResumeItemSubtitle(props: NoProps)  {
-  return (
-    <div className="text-1xl">
-      {props.children}
-    </div>
-  )
-}
-
-function ResumeItemInfo(props: NoProps) {
-  return (
-    <div style={{fontStyle: "italic"}} className="text-1xl">
-      {props.children}
-    </div>
-  )
-}
-
-function ResumeItem(props: ItemProps) {
-  return (
-    <div className={styles.item}>
-      {props.image}
-      <div className={styles.iteminner}>
-        {props.children}
+    <div className="flex flex-col items-center rounded-[20px] border-2 border-[#ebebeb] bg-[#f1f1f1] sm:flex-row">
+      <div className="flex h-[150px] w-[150px] min-w-[150px] items-center justify-center">
+        <Image
+          src={logo.src}
+          alt=""
+          width={logo.width}
+          height={logo.width}
+          className="max-h-full max-w-full"
+        />
+      </div>
+      <div className="mb-5 flex flex-auto flex-col self-stretch px-[15px] sm:mt-[15px] sm:self-auto sm:pl-0">
+        <div className="text-2xl font-bold">{title}</div>
+        <div>
+          {subtitleLines.map((line) => (
+            <div key={line}>{line}</div>
+          ))}
+        </div>
+        <div className="italic">{info}</div>
+        {links && (
+          <div className="mt-[15px] flex flex-wrap gap-5">
+            {links.map(({ label, href }) => (
+              <Link
+                key={href}
+                href={href}
+                className="group flex w-[200px] items-center justify-center gap-1 rounded-[10px] bg-brand px-5 py-2 text-white transition-colors duration-200 hover:bg-accent"
+              >
+                {label} <Arrow />
+              </Link>
+            ))}
+          </div>
+        )}
       </div>
     </div>
-  )
-}
-
-type SectionProps = {
-  title: string,
-  children?: React.ReactNode; // Define children prop as React.ReactNode
-
-}
-
-function ResumeSection(props: SectionProps) {
-  return (
-    <div className={styles.section}>
-      <div style={{paddingBottom: 15}} className="text-4xl lg:text-[2.5rem] font-bold tracking-tighter leading-tight text-center lg:text-left mb-10 lg:mb-0 lg:pr-4 lg:w-1/2">
-        {props.title}
-      </div>
-      <div className={styles.innersection}>
-        {props.children}
-      </div>
-    </div>
-  )
-}
-
-type ImageProps = {
-  src: string
-  innerWidth: number
-}
-
-function ResumeImage(props: ImageProps) {
-  return (<div className={styles.resumeimg}>
-    <Image width={props.innerWidth} height={props.innerWidth} className={styles.resumeimginside} src={props.src} alt="Resume Image"/>
-  </div>);
+  );
 }
 
 export function Resume() {
   return (
-    <div id="component-resume" className={["bg-neutral-50", "border-t", "border-neutral-200"].join(" ")}>
+    <div id={RESUME_ID} className="border-t border-neutral-200 bg-neutral-50 pb-[200px]">
       <Container>
-        <ResumeSection title="Education">
-          <ResumeItem 
-            image={(<ResumeImage
-                  innerWidth={150}
-                  src="/assets/resume/stanford.webp"/>)}>
-              <ResumeItemTitle>Stanford University</ResumeItemTitle>
-              <ResumeItemSubtitle>Ph.D., Computational and Mathematical Engineering</ResumeItemSubtitle>
-              <ResumeItemInfo>2017 — 2022</ResumeItemInfo>
-              <ResumeItemBottom>
-                <ResumeLink href="https://searchworks.stanford.edu/view/14232875">Thesis</ResumeLink>
-              </ResumeItemBottom>
-          </ResumeItem>
-          <ResumeItem  
-            image={(<ResumeImage innerWidth={90} src="/assets/resume/princeton.svg"/>)}>
-              <ResumeItemTitle>Princeton University</ResumeItemTitle>
-              <ResumeItemSubtitle>
-                B.A., Mathematics <br/>
-                Minor: Computer Science, Applied Mathematics
-              </ResumeItemSubtitle>
-              <ResumeItemInfo>2013 — 2017</ResumeItemInfo>
-              <ResumeItemBottom>
-                <ResumeLink href="https://dataspace.princeton.edu/handle/88435/dsp012801pj966">Thesis</ResumeLink>
-              </ResumeItemBottom>
-          </ResumeItem>
-        </ResumeSection>
-        <ResumeSection title="Work Experience">
-          <ResumeItem
-            image={(<ResumeImage innerWidth={130} src="/assets/resume/meta-logo.svg"/>)}>
-              <ResumeItemTitle>Meta (Promotion)</ResumeItemTitle>
-              <ResumeItemSubtitle>Research Scientist L5</ResumeItemSubtitle>
-              <ResumeItemInfo>2024 — Current</ResumeItemInfo>
-          </ResumeItem>
-          <ResumeItem
-            image={(<ResumeImage innerWidth={130} src="/assets/resume/meta-logo.svg"/>)}>
-              <ResumeItemTitle>Meta</ResumeItemTitle>
-              <ResumeItemSubtitle>Research Scientist L4</ResumeItemSubtitle>
-              <ResumeItemInfo>2022 — 2024</ResumeItemInfo>
-          </ResumeItem>
-          <ResumeItem 
-            image={(<ResumeImage innerWidth={130} src="/assets/resume/meta-logo.svg"/>)}>
-              <ResumeItemTitle>Meta</ResumeItemTitle>
-              <ResumeItemSubtitle>Research Scientist Intern</ResumeItemSubtitle>
-              <ResumeItemInfo>Summer 2021</ResumeItemInfo>
-          </ResumeItem>
-          <ResumeItem 
-            image={(<ResumeImage innerWidth={90} src="/assets/resume/amazon-logo.svg"/>)}>
-              <ResumeItemTitle>Amazon</ResumeItemTitle>
-              <ResumeItemSubtitle>Applied Data Scientist Intern</ResumeItemSubtitle>
-              <ResumeItemInfo>Summer 2020</ResumeItemInfo>
-          </ResumeItem>
-          <ResumeItem 
-            image={(<ResumeImage innerWidth={90} src="/assets/resume/sandia.png"/>)}>
-              <ResumeItemTitle>Sandia National Laboratories</ResumeItemTitle>
-              <ResumeItemSubtitle>Data Scientist Intern</ResumeItemSubtitle>
-              <ResumeItemInfo>Summer 2018</ResumeItemInfo>
-          </ResumeItem>
-          <ResumeItem 
-            image={(<ResumeImage innerWidth={90} src="/assets/resume/google.svg"/>)}>
-              <ResumeItemTitle>Google</ResumeItemTitle>
-              <ResumeItemSubtitle>Software Engineering Intern</ResumeItemSubtitle>
-              <ResumeItemInfo>Summer 2014</ResumeItemInfo>
-          </ResumeItem>
-        </ResumeSection>
-        <ResumeSection title="Publications">
-          <ResumeItem 
-            image={(<ResumeImage innerWidth={100} src="/assets/resume/paper.png"/>)}>
-              <ResumeItemTitle>Operator Shifting for General Noisy Matrix Systems</ResumeItemTitle>
-              <ResumeItemSubtitle>Philip A. Etter, Lexing Ying</ResumeItemSubtitle>
-              <ResumeItemInfo>SIAM Journal on Mathematics of Data Science</ResumeItemInfo>
-              <ResumeItemBottom>
-                <ResumeLink href="/posts/gen-op-shift">Blog Post</ResumeLink>
-                <ResumeLink href="https://epubs.siam.org/doi/abs/10.1137/21M1416849">Paper Link</ResumeLink>
-              </ResumeItemBottom>
-          </ResumeItem>
-          <ResumeItem 
-            image={(<ResumeImage innerWidth={100} src="/assets/resume/paper.png"/>)}>
-              <ResumeItemTitle>Operator Shifting for Noisy Elliptic Systems</ResumeItemTitle>
-              <ResumeItemSubtitle>Philip A. Etter, Lexing Ying</ResumeItemSubtitle>
-              <ResumeItemInfo>Research in the Mathematical Sciences</ResumeItemInfo>
-              <ResumeItemBottom>
-                <ResumeLink href="/posts/elliptic-op-shift">Blog Post</ResumeLink>
-                <ResumeLink href="https://link.springer.com/article/10.1007/s40687-023-00414-x">Paper Link</ResumeLink>
-              </ResumeItemBottom>
-          </ResumeItem>
-          <ResumeItem 
-            image={(<ResumeImage innerWidth={100} src="/assets/resume/paper.png"/>)}>
-              <ResumeItemTitle>Enterprise-Scale Search: Accelerating Inference for Sparse Extreme Multi-Label Ranking Trees</ResumeItemTitle>
-              <ResumeItemSubtitle>Philip A. Etter, Kai Zhong, Hsiang-Fu Yu, Lexing Ying, Injerjit Dhillon</ResumeItemSubtitle>
-              <ResumeItemInfo>Proceedings of the ACM Web Conference</ResumeItemInfo>
-              <ResumeItemBottom>
-                <ResumeLink href="/posts/sparse-xmr">Blog Post</ResumeLink>
-                <ResumeLink href="https://dl.acm.org/doi/10.1145/3485447.3511973">Paper Link</ResumeLink>
-              </ResumeItemBottom>
-          </ResumeItem>
-          <ResumeItem 
-            image={(<ResumeImage innerWidth={100} src="/assets/resume/paper.png"/>)}>
-              <ResumeItemTitle>Online Adaptive Basis Refinement and Compression for Reduced-Order Models via Vector-Space Sieving</ResumeItemTitle>
-              <ResumeItemSubtitle>Philip A. Etter, Kevin Carlberg</ResumeItemSubtitle>
-              <ResumeItemInfo>Computer Methods in Applied Mechanics and Engineering</ResumeItemInfo>
-              <ResumeItemBottom>
-                <ResumeLink href="/posts/adaptive-rom">Blog Post</ResumeLink>
-                <ResumeLink href="https://www.sciencedirect.com/science/article/abs/pii/S0045782520301146">Paper Link</ResumeLink>
-              </ResumeItemBottom>
-          </ResumeItem>
-          <ResumeItem 
-            image={(<ResumeImage innerWidth={100} src="/assets/resume/paper.png"/>)}>
-              <ResumeItemTitle>Coarse-Proxy Reduced Basis Methods for Integral Equations</ResumeItemTitle>
-              <ResumeItemSubtitle>Philip A. Etter, Yuwei Fan, Lexing Ying</ResumeItemSubtitle>
-              <ResumeItemInfo>Journal of Computational Physics</ResumeItemInfo>
-              <ResumeItemBottom>
-                <ResumeLink href="/posts/coarse-proxy">Blog Post</ResumeLink>
-                <ResumeLink href="https://www.sciencedirect.com/science/article/abs/pii/S0021999122008981">Paper Link</ResumeLink>
-              </ResumeItemBottom>
-          </ResumeItem>
-        </ResumeSection>
-        <ResumeSection title="Programming Languages">
-          <div style={{display: "flex", flexDirection: "row", gap: 20}}>
-            <Image width={1000} height={1000} className={styles.programimg} src="/assets/resume/cpp.png" alt="Resume Image"/>
-            <Image width={1000} height={1000} className={styles.programimg} src="/assets/resume/cs.png" alt="Resume Image"/>
-            <Image width={1000} height={1000} className={styles.programimg} src="/assets/resume/python.png" alt="Resume Image"/>
-            <Image width={1000} height={1000} className={styles.programimg} src="/assets/resume/rust.png" alt="Resume Image"/>
+        {resumeSections.map(({ title, entries }: ResumeSection) => (
+          <Section key={title} title={title}>
+            {entries.map((entry) => (
+              <Entry key={`${entry.title} ${entry.info}`} {...entry} />
+            ))}
+          </Section>
+        ))}
+        <Section title="Programming Languages">
+          <div className="flex flex-row flex-wrap gap-5">
+            {programmingLanguages.map(({ name, src }) => (
+              <Image
+                key={name}
+                src={src}
+                alt={name}
+                title={name}
+                width={90}
+                height={90}
+                className="h-auto max-w-[90px]"
+              />
+            ))}
           </div>
-        </ResumeSection>
+        </Section>
       </Container>
-      
-      <div style={{height: 200}}>
-
-      </div>
     </div>
   );
 }
-
-export default Resume;

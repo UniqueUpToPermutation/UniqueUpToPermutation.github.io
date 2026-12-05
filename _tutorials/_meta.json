@@ -1,0 +1,28 @@
+[
+  {
+    "slug": "linear-algebra",
+    "title": "Linear and Multilinear Algebra",
+    "pages": {
+      "intro-algebra": "Introduction to Modern Algebra",
+      "independence-and-bases": "Linear Independence and Bases",
+      "rank-nullity": "Rank-Nullity Theorem",
+      "tensors-1": "Tensors I",
+      "tensors-2": "Tensors II"
+    }
+  },
+  {
+    "slug": "light-transport",
+    "title": "Light Transport",
+    "pages": {
+      "q-processes": "Light Transport and Stochastic Q-Processes"
+    }
+  },
+  {
+    "slug": "stochastic-pde",
+    "title": "Stochastic Processes and Differential Equations",
+    "pages": {
+      "discrete-processes": "Discrete Processes",
+      "continuous-processes": "Continuous Processes"
+    }
+  }
+]

@@ -1,68 +1,50 @@
-import { Metadata } from "next";
-import { notFound } from "next/navigation";
-import { getAllPosts, getPostBySlug } from "@/lib/api";
-import { CMS_NAME } from "@/lib/constants";
-import markdownToHtml from "@/lib/markdownToHtml";
-import Container from "@/app/_components/container";
-import Header from "@/app/_components/header";
-import { PostBody } from "@/app/_components/post-body";
+import type { Metadata } from "next";
+import { BlogHeader } from "@/app/_components/blog-header";
+import { Container } from "@/app/_components/container";
+import { MarkdownBody } from "@/app/_components/markdown-body";
 import { PostHeader } from "@/app/_components/post-header";
+import { SiteNav } from "@/app/_components/site-nav";
+import { markdownToHtml } from "@/lib/markdown";
+import { getPostBySlug, getPostSlugs } from "@/lib/posts";
 
-export default async function Post({ params }: Params) {
-  const post = getPostBySlug(params.slug);
-
-  if (!post) {
-    return notFound();
-  }
-
-  const content = await markdownToHtml(post.content || "");
-
-  return (
-    <main>
-      <Container>
-        <Header />
-        <article className="mb-32">
-          <PostHeader
-            title={post.title}
-            coverImage={post.coverImage}
-            date={post.date}
-            author={post.author}
-          />
-          <PostBody content={content} />
-        </article>
-      </Container>
-    </main>
-  );
-}
-
-type Params = {
-  params: {
-    slug: string;
-  };
+type Props = {
+  params: { slug: string };
 };
 
-export function generateMetadata({ params }: Params): Metadata {
-  const post = getPostBySlug(params.slug);
+// Only the posts in _posts/ exist; anything else is a 404.
+export const dynamicParams = false;
 
-  if (!post) {
-    return notFound();
-  }
+export function generateStaticParams(): Props["params"][] {
+  return getPostSlugs().map((slug) => ({ slug }));
+}
 
-  const title = `${post.title} | Next.js Blog Example with ${CMS_NAME}`;
-
+export function generateMetadata({ params }: Props): Metadata {
+  const { title, excerpt, ogImage } = getPostBySlug(params.slug);
   return {
     title,
-    openGraph: {
-      title,
-      images: [post.ogImage.url],
-    },
+    description: excerpt,
+    openGraph: { title, images: [ogImage.url] },
   };
 }
 
-export async function generateStaticParams() {
-  const posts = getAllPosts();
+export default async function PostPage({ params }: Props) {
+  const post = getPostBySlug(params.slug);
+  const html = await markdownToHtml(post.content);
 
-  return posts.map((post) => ({
-    slug: post.slug,
-  }));
+  return (
+    <>
+      <SiteNav />
+      <main>
+        <Container>
+          <BlogHeader />
+          <article className="mb-32">
+            <PostHeader {...post} />
+            <div className="article-width">
+              <MarkdownBody html={html} />
+            </div>
+          </article>
+        </Container>
+      </main>
+    </>
+  );
 }
