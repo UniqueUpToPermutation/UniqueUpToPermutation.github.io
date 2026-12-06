@@ -24,11 +24,13 @@ When you push to `main`, GitHub Actions ([.github/workflows/deploy.yml](.github/
 npm run build
 ```
 
-This writes the site to the `out` folder. Preview it with any static file server, for example:
+This writes the site to the `out` folder. Preview it at http://localhost:8000 with:
 
 ```
-python3 -m http.server --directory out
+node scripts/serve.mjs
 ```
+
+In VS Code, the **Static site: build and preview** launch configuration (Run and Debug, or F5) does both steps and opens the site in VS Code's built-in browser.
 
 ## Project layout
 
