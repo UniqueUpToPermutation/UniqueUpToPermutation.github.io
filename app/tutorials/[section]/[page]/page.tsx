@@ -6,20 +6,19 @@ import { TutorialsShell } from "@/app/_components/tutorials-shell";
 import { markdownToHtml } from "@/lib/markdown";
 import { getAllTutorialLinks, getTutorial, type TutorialLink } from "@/lib/tutorials";
 
-type Props = {
-  params: { section: string; page: string };
-};
+type Params = { section: string; page: string };
+type Props = { params: Promise<Params> };
 
 // Only tutorials listed in _tutorials/_meta.json exist; anything else is a 404.
 export const dynamicParams = false;
 
-export function generateStaticParams(): Props["params"][] {
+export function generateStaticParams(): Params[] {
   return getAllTutorialLinks().map(({ section, page }) => ({ section, page }));
 }
 
-export function generateMetadata({ params }: Props): Metadata {
-  const tutorial = getTutorial(params.section, params.page);
-  return { title: tutorial?.title };
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { section, page } = await params;
+  return { title: getTutorial(section, page)?.title };
 }
 
 function PagerLink({ link, direction }: { link: TutorialLink; direction: "prev" | "next" }) {
@@ -38,7 +37,8 @@ function PagerLink({ link, direction }: { link: TutorialLink; direction: "prev" 
 }
 
 export default async function TutorialPage({ params }: Props) {
-  const tutorial = getTutorial(params.section, params.page);
+  const { section, page } = await params;
+  const tutorial = getTutorial(section, page);
   if (!tutorial) notFound();
 
   const html = await markdownToHtml(tutorial.content, { numberEquations: true });

@@ -7,19 +7,18 @@ import { SiteNav } from "@/app/_components/site-nav";
 import { markdownToHtml } from "@/lib/markdown";
 import { getPostBySlug, getPostSlugs } from "@/lib/posts";
 
-type Props = {
-  params: { slug: string };
-};
+type Params = { slug: string };
+type Props = { params: Promise<Params> };
 
 // Only the posts in _posts/ exist; anything else is a 404.
 export const dynamicParams = false;
 
-export function generateStaticParams(): Props["params"][] {
+export function generateStaticParams(): Params[] {
   return getPostSlugs().map((slug) => ({ slug }));
 }
 
-export function generateMetadata({ params }: Props): Metadata {
-  const { title, excerpt, ogImage } = getPostBySlug(params.slug);
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { title, excerpt, ogImage } = getPostBySlug((await params).slug);
   return {
     title,
     description: excerpt,
@@ -28,7 +27,7 @@ export function generateMetadata({ params }: Props): Metadata {
 }
 
 export default async function PostPage({ params }: Props) {
-  const post = getPostBySlug(params.slug);
+  const post = getPostBySlug((await params).slug);
   const html = await markdownToHtml(post.content);
 
   return (
