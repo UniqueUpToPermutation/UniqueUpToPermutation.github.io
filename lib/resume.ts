@@ -32,6 +32,7 @@ const logos = {
   sandia: { src: "/assets/resume/sandia.png", width: 90 },
   google: { src: "/assets/resume/google.svg", width: 90 },
   paper: { src: "/assets/resume/paper.png", width: 100 },
+  chart: { src: "/assets/resume/chart.svg", width: 90 },
 } satisfies Record<string, ResumeLogo>;
 
 export const resumeSections: ResumeSection[] = [
@@ -60,9 +61,15 @@ export const resumeSections: ResumeSection[] = [
     title: "Work Experience",
     entries: [
       {
+        title: "Unnamed Hedge Fund",
+        subtitle: "Quantitative Researcher",
+        info: "2025 — Current",
+        logo: logos.chart,
+      },
+      {
         title: "Meta (Promotion)",
         subtitle: "Research Scientist L5",
-        info: "2024 — Current",
+        info: "2024 — 2025",
         logo: logos.meta,
       },
       {

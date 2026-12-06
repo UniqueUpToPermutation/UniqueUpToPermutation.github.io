@@ -70,7 +70,7 @@ export default function Home() {
 
           <div className="my-[60px] rounded-[20px] bg-[rgb(245,245,245)] p-[15px] transition-colors duration-300 hover:bg-[rgb(240,240,240)]">
             <p className="max-w-[850px] text-center font-[Arial] text-base tracking-tight text-[rgb(128,128,128)] leading-normal min-[481px]:text-lg min-[769px]:text-[22px]">
-              Hi! 👋 I&apos; a computational mathematician at a top hedge fund where I work on market simulation.
+              Hi! 👋 I&apos;m a computational mathematician at a top hedge fund where I work on market simulation on GPUs.
               I was formerly a research scientist at meta. My interests run the gamut from simulation 
               to AI to computer graphics and music. 
             </p>
