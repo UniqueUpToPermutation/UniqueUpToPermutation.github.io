@@ -17,7 +17,10 @@ export const metadata: Metadata = {
     images: [PROFILE_IMAGE],
   },
   icons: {
+    // An ensō (zen brush circle). The SVG adapts to dark browser themes; the
+    // PNGs are fallbacks for browsers without SVG icon support.
     icon: [
+      { url: "/favicon/icon.svg", type: "image/svg+xml" },
       { url: "/favicon/favicon-32x32.png", sizes: "32x32", type: "image/png" },
       { url: "/favicon/favicon-16x16.png", sizes: "16x16", type: "image/png" },
     ],
@@ -26,7 +29,7 @@ export const metadata: Metadata = {
   },
   manifest: "/favicon/site.webmanifest",
   other: {
-    "msapplication-TileColor": "#000000",
+    "msapplication-TileColor": "#f7f4ee",
     "msapplication-config": "/favicon/browserconfig.xml",
   },
 };
