@@ -101,6 +101,13 @@ export const resumeSections: ResumeSection[] = [
     title: "Publications",
     entries: [
       {
+        title: "Force-Dual Modes: Subspace Design from Stochastic Forces",
+        subtitle: "Otman Benchekroun, Eitan Grinspun, Maurizio Chiaramonte, Philip A. Etter",
+        info: "ACM Transactions on Graphics",
+        logo: logos.paper,
+        links: [{ label: "Paper Link", href: "https://dl.acm.org/doi/10.1145/3763310" }],
+      },
+      {
         title: "Operator Shifting for General Noisy Matrix Systems",
         subtitle: "Philip A. Etter, Lexing Ying",
         info: "SIAM Journal on Mathematics of Data Science",
